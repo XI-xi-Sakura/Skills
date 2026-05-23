@@ -1,4 +1,4 @@
-﻿interface:
+interface:
   display_name: "Feishu"
   short_description: "Create and manage Feishu docs, sheets, bitables, calendar, tasks, drive, and IM."
   brand_color: "#3370FF"

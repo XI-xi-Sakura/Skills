@@ -1,4 +1,4 @@
-﻿# Feishu CLI Reference
+# Feishu CLI Reference
 
 Version: 2.0.11
 CLI Path: `C:\Users\Lenovo\AppData\Roaming\npm\feishu.cmd`
