@@ -1,4 +1,4 @@
----
+﻿---
 name: feishu
 description: >
   Full access to Feishu/Lark platform via CLI for creating and managing documents, spreadsheets,
@@ -12,18 +12,41 @@ description: >
 
 Interact with Feishu via `feishu.cmd` CLI (v2.0.11).
 
-## Setup (required before any command)
+## Credential Management
 
-Set credentials in each PowerShell session:
+Credentials are loaded in three tiers, checked in order:
+
+**Tier 1 — Environment variables (already set this session):**
+If `$env:FEISHU_APP_ID` is already populated, skip to CLI commands.
+
+**Tier 2 — Persistent credentials file (auto-loaded):**
 ```powershell
-$env:FEISHU_APP_ID='<app_id>'
-$env:FEISHU_APP_SECRET='<app_secret>'
-$cli='C:\Users\Lenovo\AppData\Roaming\npm\feishu.cmd'
+$credPath = "$env:USERPROFILE\.codex\skills\feishu\.credentials.json"
+if (Test-Path $credPath) {
+    $cred = Get-Content $credPath | ConvertFrom-Json
+    $env:FEISHU_APP_ID = $cred.FEISHU_APP_ID
+    $env:FEISHU_APP_SECRET = $cred.FEISHU_APP_SECRET
+}
+```
+
+**Tier 3 — Ask the user (first-time setup):**
+If neither env vars nor the credentials file exist, ask the user for `FEISHU_APP_ID` and `FEISHU_APP_SECRET`, then save them for future sessions:
+```powershell
+$cred = @{
+    FEISHU_APP_ID = '<user-provided-id>'
+    FEISHU_APP_SECRET = '<user-provided-secret>'
+}
+$cred | ConvertTo-Json | Set-Content "$env:USERPROFILE\.codex\skills\feishu\.credentials.json" -Encoding UTF8
+$env:FEISHU_APP_ID = $cred.FEISHU_APP_ID
+$env:FEISHU_APP_SECRET = $cred.FEISHU_APP_SECRET
+```
+
+**In every session, before any feishu command, set the CLI path:**
+```powershell
+$cli = 'C:\Users\Lenovo\AppData\Roaming\npm\feishu.cmd'
 ```
 
 Then run commands as `& $cli <command>`.
-
-Credentials are session-only; always set env vars before the first command in a turn.
 
 ## Quick Reference by Domain
 
@@ -91,7 +114,7 @@ Credentials are session-only; always set env vars before the first command in a 
 
 - **Never use `--content` for more than a one-line string.** The `--content` flag silently truncates or garbles long markdown when passed as a CLI argument (e.g., multi-paragraph documents). Only `--file <path>` is reliable for real documents.
 - **Workflow for long content**: Write the markdown to a temp file first (Python is the simplest way to avoid PowerShell here-string quirks), then pass it with `--file`.
-- **PowerShell here-strings (`@''@` / `@"""@`) cannot be used inline in command strings** sent through the sandbox — the harness expands escaped newlines before PowerShell sees them, breaking the here-string syntax. Use Python or a .ps1 script file instead.
+- **PowerShell here-strings (`@''@` / `@"""@`) cannot be used inline in command strings** sent through the sandbox 鈥?the harness expands escaped newlines before PowerShell sees them, breaking the here-string syntax. Use Python or a .ps1 script file instead.
 
 ## Important Notes
 
