@@ -1,4 +1,4 @@
-﻿---
+---
 name: feishu
 description: >
   Full access to Feishu/Lark platform via CLI for creating and managing documents, spreadsheets,
