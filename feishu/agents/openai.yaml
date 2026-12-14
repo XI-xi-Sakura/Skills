@@ -1,5 +1,5 @@
 interface:
-  display_name: "Feishu"
-  short_description: "Create and manage Feishu docs, sheets, bitables, calendar, tasks, drive, and IM."
+  display_name: "飞书 Feishu"
+  short_description: "搜索和处理飞书文档、表格、知识库、消息、日历及任务，核对操作结果。"
   brand_color: "#3370FF"
-  default_prompt: "Use $feishu to create a document with the report content."
+  default_prompt: "使用 $feishu 读取我提供的飞书链接，整理关键结论和待办事项。"

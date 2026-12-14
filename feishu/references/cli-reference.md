@@ -1,7 +1,7 @@
 # Feishu CLI Reference
 
 Version: 2.0.11
-CLI Path: `C:\Users\Lenovo\AppData\Roaming\npm\feishu.cmd`
+通过主文件中的 `$fs` 调用。此表用于定位子命令，参数以本机 --help 为准。
 
 ## Global Options
 - `-V, --version` - Output version
@@ -14,7 +14,7 @@ CLI Path: `C:\Users\Lenovo\AppData\Roaming\npm\feishu.cmd`
 ```
 create  --title <title> [--content <markdown>|--file <path>] [--folder_token <token>] [--wiki_node <token>] [--wiki_space <id>] [--task_id <id>]
 fetch   <doc_id> [--offset <n>] [--limit <n>] [--task_id <id>]
-update  --token <doc_id> --mode overwrite|append|replace_range|replace_all|insert_before|insert_after|delete_range --content <markdown>|--file <path> [--selection <text>] [--selection_by_title <title>] [--new_title <title>] [--task_id <id>]
+update  --token <doc_id_or_url> --mode overwrite|append|replace_range|replace_all|insert_before|insert_after|delete_range --content <markdown>|--file <path> [--selection <text>] [--selection_by_title <title>] [--new_title <title>] [--task_id <id>]
 ```
 
 ### sheets - Spreadsheet Operations
@@ -76,7 +76,7 @@ doc-comments patch [options] <file_token>
 ```
 send                   --receive_id_type open_id|chat_id --receive_id <id> --msg_type text|post|image|file|audio|media|interactive|share_chat|share_user --content <json> [--uuid <id>]
 reply                  [options] <message_id>
-get-messages           [options]
+get-messages           --chat_id <id> | --open_id <id> [options]
 get-thread-messages    [options]
 search-messages        [options]
 fetch-resource         [options]
@@ -166,19 +166,3 @@ list       [options]
 update     [options]
 uninstall  [options]
 ```
-
-## Authentication Setup
-Before using any command, set environment variables:
-```powershell
-$env:FEISHU_APP_ID='your_app_id'
-$env:FEISHU_APP_SECRET='your_app_secret'
-```
-
-## Common Pattern for PowerShell
-```powershell
-$env:FEISHU_APP_ID='<id>'; $env:FEISHU_APP_SECRET='<secret>'; $cli='C:\Users\Lenovo\AppData\Roaming\npm\feishu.cmd'; & $cli <command>
-```
-
-All commands that accept `--url` can take a Feishu URL (e.g., doc URL, sheet URL) instead of a token.
-Documents with `--content` accept Markdown format.
-Long-running operations (create/update) may return `--task_id` for async polling.
