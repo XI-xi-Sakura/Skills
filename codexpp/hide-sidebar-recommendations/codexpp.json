@@ -1,0 +1,10 @@
+{
+  "id": "hide-sidebar-recommendations",
+  "name": "净栏 · 隐藏推荐内容",
+  "version": "1.0.1",
+  "description": "隐藏 Codex++ 在侧边栏或图标栏添加的「推荐内容」入口。停用即可恢复。",
+  "engines": { "codexpp": 1 },
+  "renderer": ["renderer.js"],
+  "permissions": { "routes": [] },
+  "repository": "XI-xi-Sakura/Skills"
+}
